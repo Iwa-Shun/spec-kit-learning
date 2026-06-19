@@ -1,50 +1,115 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+Version change: 0.1.0 -> 0.1.1
+Modified principles:
+- I. Specification-First Scope Control -> I. 仕様先行とスコープ管理
+- II. TypeScript and pnpm Standard -> II. TypeScript と pnpm の標準化
+- III. Tests Are Mandatory -> III. テスト必須
+- IV. Small Traceable Tasks -> IV. 小さく追跡可能なタスク
+- V. Clear Names and Change Transparency -> V. 分かりやすい命名と変更の透明性
+Added sections:
+- None
+Removed sections:
+- None
+Templates requiring updates:
+- ✅ .specify/templates/plan-template.md
+- ✅ .specify/templates/spec-template.md
+- ✅ .specify/templates/tasks-template.md
+- ✅ .specify/extensions/*/commands/*.md (reviewed; no update required)
+- ✅ AGENTS.md (reviewed; no update required)
+Follow-up TODOs:
+- None
+-->
+# Spec Kit Learning 憲章
 
-## Core Principles
+## 基本原則
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. 仕様先行とスコープ管理
+すべての機能は、実装を始める前に明確な仕様、実装計画、タスク一覧を
+必ず持たなければならない。作業は承認済みの仕様と計画の範囲内に
+必ず収める。新しい要求が見つかった場合は、実装を進める前に関連する
+仕様成果物を更新しなければならない。
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+理由: このプロジェクトは Spec Kit を学ぶためのものであり、ワークフロー
+そのものが成果物の一部である。明確な成果物は、意図、境界、エージェント
+の作業を比較しやすくする。
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. TypeScript と pnpm の標準化
+本番コード、テストコード、サンプル、プロジェクトスクリプトは、憲章が
+改定されない限り TypeScript を必ず使用する。パッケージ管理とスクリプト
+実行には pnpm を必ず使用する。例外が必要な場合は、理由と影響を受ける
+ファイルを計画に明記しなければならない。
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+理由: 言語とパッケージマネージャを統一することで、小規模な学習
+プロジェクトの焦点を保ち、AI エージェント間の成果を比較しやすくする。
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. テスト必須
+実装するすべての振る舞いには、変更と同時に自動テストを必ず含める。
+各ユーザーストーリーのタスクには、実装タスクより前にテストタスクを
+必ず含める。タスクまたはストーリーを完了と見なす前に、テストは意図した
+振る舞いと関連するリグレッションリスクを必ずカバーしなければならない。
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+理由: テストを必須にすることで、学習成果を具体化し、プロジェクトの
+成長に合わせて既存ロジックを守れる。
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. 小さく追跡可能なタスク
+作業は、個別にレビュー、実行、検証できる小さなタスクへ必ず分解する。
+各タスクは、実装対象のユーザーストーリー、要求、または設計成果物を
+必ず参照する。大きすぎるタスクや曖昧なタスクは、作業開始前に
+分割しなければならない。
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+理由: 小さなタスクは進捗を見えやすくし、意図しないスコープ拡大を減らし、
+エージェント間の比較を支える。
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. 分かりやすい命名と変更の透明性
+コード、テスト、ファイル、タスクの名前は、隠れたプロジェクト文脈が
+なくても新しい読み手に理解できる名前を必ず使う。各変更セットでは、
+作業範囲と変更ファイルを必ず明確にする。変更を受け入れる前に、影響を
+受ける可能性がある既存の振る舞いを、テスト、レビュー、または文書化した
+手動確認で必ず確認する。
 
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+理由: 明確な命名と変更報告は、プロジェクトを学びやすくし、AI エージェント
+の成果を評価しやすくする。
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+## 技術標準
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+- TypeScript を必須の実装言語とする。
+- pnpm を必須のパッケージマネージャおよびコマンドランナーとする。
+- テストツールは、実装開始前に実装計画へ必ず選定・記載する。
+- source、test、configuration のファイルパスは、変更前にタスクへ
+  必ず記載する。
+- 実装は、現在の仕様、計画、タスク一覧に追跡できない振る舞いを
+  追加してはならない。
+- 今後作成する spec、plan、tasks、Backlog Wiki、学習記録は日本語で
+  必ず記述する。ただし、コード識別子、コマンド、外部仕様の正式名称、
+  エラーメッセージの引用は原文を使用してよい。
+
+## 開発ワークフロー
+
+1. 設計作業の前に、機能仕様を作成または更新する。
+2. タスク生成の前に、実装計画を作成または更新する。
+3. タスクは小さく、依存順に並べ、ユーザーストーリーまたは要求に結び付ける。
+4. 実装するすべての振る舞いについて、実装タスクより前にテストタスクを含める。
+5. 仕様、設計、タスクが明確になってからのみ実装する。
+6. 各タスクまたは論理的なタスク群の後に、テストを確認し、影響を受ける
+   既存ロジックを確認する。
+7. AI エージェントの作業を比較できるように、完了した範囲と変更ファイルを報告する。
+
+## ガバナンス
+
+この憲章は、競合するプロジェクト慣行、テンプレート、エージェント向け
+ガイダンスより優先される。憲章を改定する場合は、このファイルを更新し、
+Sync Impact Report にバージョン影響を記録し、影響を受けるテンプレート
+または実行時ガイダンスを同期しなければならない。
+
+バージョン管理はセマンティックバージョニングに従う。
+- MAJOR: 原則を後方互換性のない形で削除または再定義する場合。
+- MINOR: 原則、セクション、または統治内容を追加・大幅拡張する場合。
+- PATCH: 明確化、文言修正、翻訳、または意味を変えない調整の場合。
+
+準拠レビューは `/speckit-plan`、`/speckit-tasks`、および実装前に必須とする。
+レビューでは、TypeScript と pnpm の使用、テスト必須、小さく追跡可能な
+タスク、明示されたスコープ境界、リグレッション安全性の確認、日本語での
+spec・plan・tasks 記述、変更ファイル一覧の明確化を必ず確認する。
+
+**Version**: 0.1.1 | **Ratified**: 2026-06-08 | **Last Amended**: 2026-06-09

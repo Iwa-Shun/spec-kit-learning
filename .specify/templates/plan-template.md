@@ -4,6 +4,9 @@
 
 **Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
 
+**Document Language**: 日本語で記述する。コード識別子、コマンド、外部仕様の
+正式名称、エラーメッセージの引用は原文を使用してよい。
+
 **Note**: This template is filled in by the `/speckit-plan` command. See `.specify/templates/plan-template.md` for the execution workflow.
 
 ## Summary
@@ -18,13 +21,15 @@
   the iteration process.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]
+**Language/Version**: TypeScript [version or NEEDS CLARIFICATION]
+
+**Package Manager**: pnpm
 
 **Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
 
 **Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]
 
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]
+**Testing**: [TypeScript test framework and command, e.g., Vitest with `pnpm test` or NEEDS CLARIFICATION]
 
 **Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
 
@@ -40,7 +45,14 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- 実装開始前に仕様、設計、タスクが明確である。
+- 技術選定は TypeScript と pnpm を使用する。例外がある場合はここで理由を示す。
+- テスト戦略が、実装するすべての振る舞いと関連するリグレッションリスクをカバーする。
+- スコープ境界と非対象範囲が明確であり、仕様外の振る舞いを計画していない。
+- 作業が小さく、個別にレビュー可能なタスクへ分解されている。
+- 予定する変更が、影響を受ける source、test、configuration ファイルを明示している。
+- 命名方針が、新しい読み手にも作業内容を理解できる程度に明確である。
+- spec、plan、tasks は日本語で記述する方針に従っている。
 
 ## Project Structure
 

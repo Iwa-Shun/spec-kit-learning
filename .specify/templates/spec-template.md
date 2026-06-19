@@ -8,6 +8,9 @@
 
 **Input**: User description: "$ARGUMENTS"
 
+**Document Language**: 日本語で記述する。コード識別子、コマンド、外部仕様の
+正式名称、エラーメッセージの引用は原文を使用してよい。
+
 ## User Scenarios & Testing *(mandatory)*
 
 <!--
@@ -102,6 +105,13 @@
 
 - **[Entity 1]**: [What it represents, key attributes without implementation]
 - **[Entity 2]**: [What it represents, relationships to other entities]
+
+### Scope Boundaries *(mandatory)*
+
+- **In Scope**: [Capabilities and user-visible behavior this feature will deliver]
+- **Out of Scope**: [Related ideas or enhancements that MUST NOT be implemented in this feature]
+- **Affected Areas**: [Known source, test, configuration, or documentation areas likely to change]
+- **Regression Risks**: [Existing behavior that must be protected by tests or explicit verification]
 
 ## Success Criteria *(mandatory)*
 
